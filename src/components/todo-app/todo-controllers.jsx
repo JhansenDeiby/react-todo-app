@@ -1,13 +1,24 @@
+import styles from "./todo-controllers.module.css";
+
 export function TodoControllers({ task, setTask, addTodo }) {
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter") addTodo();
+  };
+
   return (
-    <div>
+    <div className={styles.form}>
       <input
+        className={styles.input}
         type="text"
         value={task}
         onChange={(e) => setTask(e.target.value)}
-        placeholder="Escribe tu tarea..."
+        onKeyDown={handleKeyDown}
+        placeholder="¿Qué necesitas hacer?"
+        maxLength={120}
       />
-      <button onClick={addTodo}>Agregar</button>
+      <button className={styles.btn} onClick={addTodo} disabled={!task.trim()}>
+        <span>+</span> Agregar
+      </button>
     </div>
   );
 }

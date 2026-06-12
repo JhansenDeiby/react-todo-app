@@ -3,6 +3,18 @@
   --slate-950: oklch(12.9% 0.042 264.695);
   --rose-700: oklch(51.4% 0.222 16.935);
   --olive-200: oklch(93% 0.007 106.5);
+
+  /* Design tokens */
+  --surface: oklch(17.5% 0.042 265);
+  --item-bg: oklch(15% 0.042 265);
+  --input-bg: oklch(14% 0.042 265);
+  --border: oklch(28% 0.042 265);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
@@ -23,5 +35,6 @@ body {
     sans-serif;
 
   color: var(--olive-200);
-  background-color: var(--slate-900);
+  background-color: var(--slate-950);
+  -webkit-font-smoothing: antialiased;
 }

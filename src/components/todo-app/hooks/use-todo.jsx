@@ -19,6 +19,23 @@ export function useTodo() {
     setTask("");
   };
 
+  const toggleTodo = (id) => {
+    setTodos(todos.map((t) =>
+      t.id === id ? { ...t, complete: !t.complete } : t
+    ));
+  };
+
+  const editTodo = (id, newText) => {
+    if (!newText.trim()) return;
+    setTodos(todos.map((t) =>
+      t.id === id ? { ...t, text: newText } : t
+    ));
+  };
+
+  const deleteTodo = (id) => {
+    setTodos(todos.filter((t) => t.id !== id));
+  };
+
   return {
     task,
     setTask,
@@ -27,5 +44,8 @@ export function useTodo() {
     noTodos,
 
     addTodo,
+    toggleTodo,
+    editTodo,
+    deleteTodo,
   };
 }

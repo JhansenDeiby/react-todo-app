@@ -1,0 +1,168 @@
+.item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  background-color: var(--item-bg);
+  border: 1px solid var(--border);
+  list-style: none;
+  transition: opacity 0.25s, border-color 0.2s;
+}
+
+.item:hover {
+  border-color: oklch(38% 0.042 265);
+}
+
+.item.complete {
+  opacity: 0.5;
+}
+
+/* Custom checkbox button */
+.checkBtn {
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  border: 2px solid oklch(45% 0.042 265);
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s, background-color 0.15s;
+  padding: 0;
+}
+
+.checkBtn:hover {
+  border-color: var(--rose-700);
+}
+
+.checkBtn.checked {
+  background-color: var(--rose-700);
+  border-color: var(--rose-700);
+}
+
+.checkMark {
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Content */
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+.text {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--olive-200);
+  word-break: break-word;
+  transition: text-decoration 0.2s, color 0.2s;
+}
+
+.item.complete .text {
+  text-decoration: line-through;
+  color: oklch(55% 0.007 106.5);
+}
+
+.editInput {
+  width: 100%;
+  background-color: var(--input-bg);
+  border: 1.5px solid var(--rose-700);
+  border-radius: 6px;
+  padding: 0.3rem 0.6rem;
+  color: var(--olive-200);
+  font-size: 0.95rem;
+  outline: none;
+  box-sizing: border-box;
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  gap: 0.3rem;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.item:hover .actions,
+.item:focus-within .actions {
+  opacity: 1;
+}
+
+.btnEdit,
+.btnSave,
+.btnCancel,
+.btnDelete {
+  width: 2rem;
+  height: 2rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s, transform 0.1s;
+  background: transparent;
+}
+
+.btnEdit {
+  color: oklch(65% 0.007 106.5);
+}
+
+.btnEdit:hover:not(:disabled) {
+  background-color: oklch(28% 0.042 265);
+  color: var(--olive-200);
+}
+
+.btnEdit:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+.btnSave {
+  color: oklch(70% 0.15 145);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.btnSave:hover {
+  background-color: oklch(22% 0.15 145 / 0.3);
+}
+
+.btnCancel {
+  color: oklch(65% 0.007 106.5);
+}
+
+.btnCancel:hover {
+  background-color: oklch(28% 0.042 265);
+  color: var(--olive-200);
+}
+
+.btnDelete {
+  color: oklch(65% 0.007 106.5);
+}
+
+.btnDelete:hover {
+  background-color: oklch(22% 0.222 16.935 / 0.35);
+  color: var(--rose-700);
+}
+
+.btnEdit:active,
+.btnSave:active,
+.btnDelete:active {
+  transform: scale(0.9);
+}
+
+/* Mobile: always show actions */
+@media (max-width: 480px) {
+  .actions {
+    opacity: 1;
+  }
+}
